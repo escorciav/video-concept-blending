@@ -6,35 +6,18 @@ Credits and License
 HF Diffusers
 AnimateDiff
 """
+from io import BytesIO
+from pathlib import Path
+
 import imageio
 import requests
 import torch
 from diffusers import AnimateDiffVideoToVideoPipeline, DDIMScheduler, MotionAdapter
 from diffusers.utils import export_to_gif
-from io import BytesIO
 from PIL import Image
 
-# Load the motion adapter
-adapter = MotionAdapter.from_pretrained("guoyww/animatediff-motion-adapter-v1-5-2", torch_dtype=torch.float16)
-# load SD 1.5 based finetuned model
-model_id = "SG161222/Realistic_Vision_V5.1_noVAE"
-pipe = AnimateDiffVideoToVideoPipeline.from_pretrained(model_id, motion_adapter=adapter, torch_dtype=torch.float16)
-scheduler = DDIMScheduler.from_pretrained(
-    model_id,
-    subfolder="scheduler",
-    clip_sample=False,
-    timestep_spacing="linspace",
-    beta_schedule="linear",
-    steps_offset=1,
-)
-pipe.scheduler = scheduler
-
-# enable memory savings
-pipe.enable_vae_slicing()
-pipe.enable_model_cpu_offload()
-
-# helper function to load videos
-def load_video(file_path: str):
+# Helper function to load videos
+def load_video(file_path: str, dump=None):
     images = []
 
     if file_path.startswith(('http://', 'https://')):
@@ -51,19 +34,46 @@ def load_video(file_path: str):
         pil_image = Image.fromarray(frame)
         images.append(pil_image)
 
+    if dump and not Path(dump).exists():
+        if Path(dump).suffix == ".gif":
+            export_to_gif(video, f"{dump}")
+        else:
+            raise ValueError("Unsupported file format for dump. Only .gif is supported.")
+
     return images
 
-video = load_video("https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/animatediff-vid2vid-input-1.gif")
-export_to_gif(video, "source.gif")
 
-output = pipe(
-    video = video,
-    prompt="panda playing a guitar, on a boat, in the ocean, high quality",
-    negative_prompt="bad quality, worse quality",
-    guidance_scale=7.5,
-    num_inference_steps=25,
-    strength=0.5,
-    generator=torch.Generator("cpu").manual_seed(42),
-)
-frames = output.frames[0]
-export_to_gif(frames, "edited.gif")
+if __name__ == "__main__":
+    # Load the motion adapter
+    adapter = MotionAdapter.from_pretrained("guoyww/animatediff-motion-adapter-v1-5-2", torch_dtype=torch.float16)
+    # load SD 1.5 based finetuned model
+    model_id = "SG161222/Realistic_Vision_V5.1_noVAE"
+    pipe = AnimateDiffVideoToVideoPipeline.from_pretrained(model_id, motion_adapter=adapter, torch_dtype=torch.float16)
+    scheduler = DDIMScheduler.from_pretrained(
+        model_id,
+        subfolder="scheduler",
+        clip_sample=False,
+        timestep_spacing="linspace",
+        beta_schedule="linear",
+        steps_offset=1,
+    )
+    pipe.scheduler = scheduler
+
+    # enable memory savings
+    pipe.enable_vae_slicing()
+    pipe.enable_model_cpu_offload()
+
+    video = load_video("https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/animatediff-vid2vid-input-1.gif",
+                    dump="source.gif")
+
+    output = pipe(
+        video = video,
+        prompt="panda playing a guitar, on a boat, in the ocean, high quality",
+        negative_prompt="bad quality, worse quality",
+        guidance_scale=7.5,
+        num_inference_steps=25,
+        strength=0.5,
+        generator=torch.Generator("cpu").manual_seed(42),
+    )
+    frames = output.frames[0]
+    export_to_gif(frames, "edited.gif")
