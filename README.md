@@ -16,7 +16,7 @@ Base setup
 
 | Source Video | Edited Video |
 |--------------|--------------|
-| ![Source video](https://gist.githubusercontent.com/escorciav/c37463e2d7a03d8313ebddb5af23bac7/raw/1433ef8c7e637074ce8409eef412884f0cc8ae11/source.gif) | ![Edited video]() |
+| ![Source video](https://gist.githubusercontent.com/escorciav/c37463e2d7a03d8313ebddb5af23bac7/raw/1433ef8c7e637074ce8409eef412884f0cc8ae11/source.gif) | ![Edited video](https://gist.github.com/escorciav/c37463e2d7a03d8313ebddb5af23bac7/raw/c0af217b64caae25951e7a88e7b541b287fbba46/adiff-ctrl-depth_edited.gif) |
 
 ## 2. Concept Blending
 

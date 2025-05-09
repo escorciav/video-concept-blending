@@ -63,7 +63,7 @@ if __name__ == "__main__":
     input_video_url = "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/animatediff-vid2vid-input-1.gif"
     output_dir = Path("./animatediff-gist")
     output_dir.mkdir(parents=True, exist_ok=True)
-    source_dump_path = output_dir / "source_video.gif"
+    source_dump_path = output_dir / "source.gif"
 
     print(f"Loading input video from: {input_video_url}")
     input_video_frames = load_video(input_video_url, dump_path=str(source_dump_path))
@@ -121,11 +121,11 @@ if __name__ == "__main__":
             "prompt": "a panda, playing a guitar, on a boat, in the ocean, high quality",
             "negative_prompt": "bad quality, worst quality, blurry, deformed, ugly, watermark, text",
             "conditioning_frames": conditioning_frames,
-            "num_inference_steps": 10,
+            "num_inference_steps": 25,
             "guidance_scale": 2.0,
             "num_frames": len(input_video_frames),
         })
-        output_gif_filename = "adiff-control-depth_edited.gif"
+        output_gif_filename = "adiff-ctrl-depth_edited.gif"
 
         if device == "cuda":
             pipe.enable_model_cpu_offload()
