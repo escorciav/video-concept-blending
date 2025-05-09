@@ -16,9 +16,15 @@ from diffusers import AnimateDiffVideoToVideoPipeline, DDIMScheduler, MotionAdap
 from diffusers.utils import export_to_gif
 from PIL import Image
 
-# Helper function to load videos
+
 def load_video(file_path: str, dump=None):
+    """Helper function to load videos"""
     images = []
+
+    # Trival cache to avoid re-downloading the same file
+    if dump and Path(dump).exists():
+        print(f"File {dump} exists. Skipping download.")
+        file_path = dump
 
     if file_path.startswith(('http://', 'https://')):
         # If the file_path is a URL
@@ -36,9 +42,11 @@ def load_video(file_path: str, dump=None):
 
     if dump and not Path(dump).exists():
         if Path(dump).suffix == ".gif":
-            export_to_gif(video, f"{dump}")
+            export_to_gif(images, f"{dump}")
         else:
             raise ValueError("Unsupported file format for dump. Only .gif is supported.")
+    elif dump and Path(dump).exists():
+        print(f"File {dump} already exists. Skipping overwrite.")
 
     return images
 
@@ -64,7 +72,7 @@ if __name__ == "__main__":
     pipe.enable_model_cpu_offload()
 
     video = load_video("https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/animatediff-vid2vid-input-1.gif",
-                    dump="source.gif")
+                       dump="./animatediff-gist/source.gif")
 
     output = pipe(
         video = video,
@@ -76,4 +84,4 @@ if __name__ == "__main__":
         generator=torch.Generator("cpu").manual_seed(42),
     )
     frames = output.frames[0]
-    export_to_gif(frames, "edited.gif")
+    export_to_gif(frames, "./animatediff-gist/adiff-ctrlnet_edited.gif")
