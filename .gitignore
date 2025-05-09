@@ -1,6 +1,8 @@
 ## Project
 # Data
 *.gif
+annotators_cache/
+models/
 
 ## Python
 # Byte-compiled / optimized / DLL files

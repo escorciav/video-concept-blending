@@ -54,7 +54,7 @@ def load_video(file_path: str, dump_path: str | None = None) -> list[Image.Image
 
 if __name__ == "__main__":
     # Set to False to use original AnimateDiffVideoToVideoPipeline
-    USE_DEPTH_CONDITIONING = False
+    USE_DEPTH_CONDITIONING = True
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = torch.float16 if device == "cuda" else torch.float32
 
@@ -80,13 +80,12 @@ if __name__ == "__main__":
         from controlnet_aux.processor import ZoeDetector
 
         print("Loading ControlNet depth model...")
-        try:
+        if Path("./models/control_v11f1p_sd15_depth.pth").exists():
             controlnet = ControlNetModel.from_single_file(
-                "control_v11f1p_sd15_depth.pth", torch_dtype=dtype
+                "./models/control_v11f1p_sd15_depth.pth", torch_dtype=dtype
             ).to(device)
-        except Exception as e:
-            print(f"Failed to load ControlNet: {e}. Ensure 'control_v11f1p_sd15_depth.pth' is present or use .from_pretrained().")
-            exit(1)
+        else:
+            raise ValueError(f"Ensure 'control_v11f1p_sd15_depth.pth' is in the correct path or download it from https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/models/control_v11f1p_sd15_depth.pth")
 
         print("Loading AnimateLCM Motion Adapter...")
         motion_adapter = MotionAdapter.from_pretrained("wangfuyun/AnimateLCM", torch_dtype=dtype).to(device)
@@ -119,14 +118,14 @@ if __name__ == "__main__":
                 progress_bar.update()
 
         pipeline_kwargs.update({
-            "prompt": "a panda, playing a guitar, sitting in a pink boat, in the ocean, mountains in background, realistic, high quality",
+            "prompt": "a panda, playing a guitar, on a boat, in the ocean, high quality",
             "negative_prompt": "bad quality, worst quality, blurry, deformed, ugly, watermark, text",
             "conditioning_frames": conditioning_frames,
             "num_inference_steps": 10,
             "guidance_scale": 2.0,
             "num_frames": len(input_video_frames),
         })
-        output_gif_filename = "adiff_depth_control_output.gif"
+        output_gif_filename = "adiff-control-depth_edited.gif"
 
         if device == "cuda":
             pipe.enable_model_cpu_offload()
