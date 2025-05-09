@@ -6,6 +6,8 @@ Tong's Project Sprint
 
 ### 1. [AnimateDiffControlNetPipeline](https://huggingface.co/docs/diffusers/en/api/pipelines/animatediff#animatediffcontrolnetpipeline)
 
+- WIP: ControlNet Depth
+
 #### Base setup
 
 | Source Video | Edited Video |
