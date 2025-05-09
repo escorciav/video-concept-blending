@@ -2,24 +2,28 @@
 
 Tong's Project Sprint
 
-## Baselines
+## 1. AnimateDiff ControlNet
 
 ### 1. [AnimateDiffControlNetPipeline](https://huggingface.co/docs/diffusers/en/api/pipelines/animatediff#animatediffcontrolnetpipeline)
 
-- WIP: ControlNet Depth
-
-#### Base setup
+Base setup
 
 | Source Video | Edited Video |
 |--------------|--------------|
 | ![Source video](https://gist.githubusercontent.com/escorciav/c37463e2d7a03d8313ebddb5af23bac7/raw/1433ef8c7e637074ce8409eef412884f0cc8ae11/source.gif) | ![Edited video](https://gist.githubusercontent.com/escorciav/c37463e2d7a03d8313ebddb5af23bac7/raw/1433ef8c7e637074ce8409eef412884f0cc8ae11/adiff-ctrlnet_edited.gif) |
 
-#### Concept Blending
+### 2. Depth Control
 
-TODO-1
+| Source Video | Edited Video |
+|--------------|--------------|
+| ![Source video](https://gist.githubusercontent.com/escorciav/c37463e2d7a03d8313ebddb5af23bac7/raw/1433ef8c7e637074ce8409eef412884f0cc8ae11/source.gif) | ![Edited video]() |
+
+## 2. Concept Blending
+
+TODO-1: Manual prompt tweaking for concept blending
 
 TODO-2: Prompt optimization
 
-### 2. RAVE
+### i-th. TBD
 
-TODO
+TODO: RAVE/DIVE
