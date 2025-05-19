@@ -27,3 +27,29 @@ TODO-2: Prompt optimization
 ### i-th. TBD
 
 TODO: RAVE/DIVE
+
+## User Study for Video Concept Blending Methods
+
+We are investigating methods that blend two concepts into a coherent, high-quality video. In this study, each participant will see **eight** independent trials. Each trial consists of:
+
+1. **Text/Image Conditioning Prompt**
+   A short natural-language description defining the target blend (e.g. "A cat astronaut") &/or an image conditioning.
+
+2. **Reference Video Clip**
+   A 3–5 second source clip showing the original concept (e.g. a "A tiger walking through a snowy forest at dawn, but with butterfly wings").
+
+3. **Generated Videos**
+   Four 3–5 second videos, each produced by a different blending method (all driven by the same prompt and reference clip).
+
+### Rating Criteria
+
+For each generated video, participants rate on a scale from **0 (worst)** to **5 (best)**:
+
+| Abbreviation | Criterion                       | Definition                                                                                                                                |
+| ------------ | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **BQ**       | **Blending Quality**              | How appealing does the generated video combine the semantics of the original entity in the video reference and the image &/Or text conditioning prompt?                  |
+| **VC**       | **Video Consistency**                 | How well are the original motion, and temporal coherence preserved (motion is smooth)? |
+| **RH**       | **Resilience to Hallucination** | Are there any unnatural artifacts or implausible elements (e.g., floating objects or parts, flickering details)?                  |
+| **OQ**       | **Overall Video Quality**               | Overall quality of generated video: clarity, color consistency, creative blending, absence of noise or distortions.            |
+
+For all the criteria above, the higher the better.
