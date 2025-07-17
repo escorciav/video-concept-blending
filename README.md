@@ -1,6 +1,18 @@
 # Video Concept Blending
 
-## 1. AnimateDiff Baseline
+## 1. Video Concept Blending
+
+### TODO
+
+- [ ] Scoop sanity check with Flux Kontext
+- [ ] Scoop sanity check with the best open-source t2v & i2v generators ([Wan2.1](https://github.com/Wan-Video/Wan2.1)?, [MAGI-1](https://github.com/SandAI-org/MAGI-1)?, [LTX-Video](https://github.com/Lightricks/LTX-Video)?, ...)
+- [ ] Prompt optimization
+  - [ ] Manual prompt tweaking for concept blending
+  - [ ] DSPy your manual insights into a program
+- [ ] Extend MoCA-Video setup to Video Editing
+- [ ] Technical contribution targeting creative blending of dynamic affordances (motion, parts, attributes, textures)
+
+## 2. Baselines
 
 **Deprecated as per [Flux Kontext](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev), & MoCA-Video release**
 
@@ -22,12 +34,6 @@ Base setup
 
 - [RAVE](https://rave-video.github.io/)
 - [DIVE](https://dino-video-editing.github.io/)
-
-## 2. Concept Blending
-
-TODO-1: Manual prompt tweaking for concept blending
-
-TODO-2: Prompt optimization
 
 ## User Study for Video Concept Blending Methods
 
@@ -57,5 +63,10 @@ For all the criteria above, the higher the better.
 
 ## References
 
-- [MoCA-video](https://zhangt-tech.github.io/MoCA-Page/)
-   - [Victor's (chatgpt) project](https://chatgpt.com/g/g-p-67766e8f45f08191992d25aefa25909b-moca-video-prj/project)
+1. [MoCA-video](https://zhangt-tech.github.io/MoCA-Page/) [[Victor's (chatgpt) project](https://chatgpt.com/g/g-p-67766e8f45f08191992d25aefa25909b-moca-video-prj/project), code]
+
+2. [FreeBlend](https://petershen-csworld.github.io/FreeBlend/)
+
+4. [MagicEdit](https://magic-edit.github.io/)
+
+3. [MagicMix](https://magicmix.github.io/)
