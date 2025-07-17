@@ -1,6 +1,6 @@
-# Video Concept Blending
+# Creative Blending in Videos
 
-## 1. Video Concept Blending
+## 1. Video Concept Blending (VCB)
 
 ### TODO
 
@@ -12,7 +12,7 @@
 - [ ] Extend MoCA-Video setup to Video Editing
 - [ ] Technical contribution targeting creative blending of dynamic affordances (motion, parts, attributes, textures)
 
-## 2. Baselines
+## 2. VCB Baselines
 
 **Deprecated as per [Flux Kontext](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev), & MoCA-Video release**
 
