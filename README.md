@@ -4,13 +4,13 @@
 
 ### TODO
 
-- [ ] Scoop sanity check with Flux Kontext
-- [ ] Scoop sanity check with the best open-source t2v & i2v generators ([Wan2.1](https://github.com/Wan-Video/Wan2.1)?, [MAGI-1](https://github.com/SandAI-org/MAGI-1)?, [LTX-Video](https://github.com/Lightricks/LTX-Video)?, ...)
-- [ ] Prompt optimization
+- [ ] WP1: A better baseline
+  - [ ] Scoop sanity check with Flux Kontext
+  - [ ] Scoop sanity check with the best open-source t2v & i2v generators ([Wan2.1](https://github.com/Wan-Video/Wan2.1)?, [Pusa v1.0](https://github.com/Yaofang-Liu/Pusa-VidGen), [MAGI-1](https://github.com/SandAI-org/MAGI-1)?, [LTX-Video](https://github.com/Lightricks/LTX-Video)?, ...)
+- [ ] WP2: Prompt optimization
   - [ ] Manual prompt tweaking for concept blending
   - [ ] DSPy your manual insights into a program
-- [ ] Extend MoCA-Video setup to Video Editing
-- [ ] Technical contribution targeting creative blending of dynamic affordances (motion, parts, attributes, textures)
+- [ ] WP3: Technical contribution targeting creative blending of dynamic affordances (motion, parts, attributes, textures)
 
 ## 2. VCB Baselines
 
