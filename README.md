@@ -1,4 +1,38 @@
-# Creative Blending in Videos
+# [DEPRECATED, [NOW:HERE](https://github.com/ZhangT-tech/MoCA-Video)] Creative Blending in Videos
+
+Deprecated because the branch/scope diverged from my suggested strategy.
+
+## Post-morten
+
+1. I'll never know if I was right, i.e., co-authors preferred "losing" over validating that an agent/workflow based on Frontier models was enough.
+  Ja! That's before Michael J. Black posted about Astra.
+  🤞 My co-authors stop being obsessed with losing, even though they haven't told me, _"Wow, you saw this 1+ years before MJB."_
+
+    **Lesson**: _"You can bring a horse to the river, but cannot force it to drink."_
+    Do not waste time or energy with wild horses. Go for a bike ride instead, i.e., focus on your gigs. If you get rich, buy a 4x4 Jeep. Eventually, time will give you the reason & you can horn your 4x4 and prod the beasts.
+
+2. Lack of commitment compounds with bad luck.
+  Is it lack of commitment when an IC, who hasn't published >2 papers as 1st author, splits her time & energy with multiple projects?
+  As time, we cannot control bad luck. It just passes. As lack of commitment compounds with both,
+    
+    **Lesson**: _"Track & monitor when ICs are splitting their bets. Adjust your stake accordingly."_
+
+3. Bad luck is inevitable, but foreseeable.
+  Top-tier conferences' acceptance rates (AR) are <30%, but lottery odds are worse.
+  Moreover, Bayes `P(Accept | S) = AR * P(S | Accepted) / P(S)` tells us that we have a say in our luck.
+  And, after any rejection, one can run a posterior update 🤓.
+  Sure, reviews are stochastic. Thus, it's naive to blindly obey or try to follow reviewers' feedback.
+
+    To be fair, we're unlucky once. Twice if we count the desk rejection due to anonymous GitHub expiration. Then, reviewers (WACV & NeurISP Workshop) got nitpicky imho. C'mon, the latter are 2nd- and 3rd-tier venues. I've seen worse work than ours accepted at the top-tier venues.
+
+    **Lesson**: Ask your fav AI reasoning model to run Bayes for every submission, and posterior update after decisions. As part of the posterior update, make sure to distill >=2 next steps for your submission from the reviews. IMHO, 2 = 1 technical & 1 non-technical, >2: N to N/2 ratio.
+
+4. Strong IC and politeness don't imply an excellent project lead + manager.
+   Someone can be a great IC, polite and good at setting up & orchestrating stuff that he masters. Yet, he can also fail spectacularly leading & managing a project outside his area of expertise.
+
+   **Lesson**: _"Don't commit till you observe equal commitment & respect."_
+   In the age of AI, if senior people don't participate in Slack with a remote team. They're not worth working with.
+
 
 ## 1. Video Concept Blending (VCB)
 
